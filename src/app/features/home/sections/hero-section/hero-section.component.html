@@ -1,0 +1,83 @@
+<section class="hero section-shell" id="top">
+  <div class="container hero__grid">
+    <div class="hero__backdrop" aria-hidden="true">
+      <span class="hero__glow hero__glow--one"></span>
+      <span class="hero__glow hero__glow--two"></span>
+      <span class="hero__gridline"></span>
+      <span class="hero__ring hero__ring--one"></span>
+      <span class="hero__ring hero__ring--two"></span>
+    </div>
+
+    <div class="hero__copy reveal" appReveal [revealDelay]="50">
+
+      <h1 class="hero__title">
+        Gerardo Santillan Neri
+        <span class="grad">Desarrollador Front-End</span>
+      </h1>
+
+      <p class="hero__text">
+        Desarrollo interfaces modernas con <strong>Angular</strong>, cuidando accesibilidad, performance,
+        mantenibilidad y clean code. Experiencia en e-commerce, dashboards de administración,
+        mantenimiento y mejora continua.
+      </p>
+
+      <div class="hero__cta">
+        <a class="btn btn--primary" href="#proyectos">Ver proyectos</a>
+        <a class="btn btn--ghost" href="#experiencia">Ver experiencia</a>
+      </div>
+
+      <div class="hero__mini-panels">
+        <article class="mini-panel reveal" appReveal [revealDelay]="110" revealOrigin="left">
+          <p class="mini-panel__label">Enfoque</p>
+          <p class="mini-panel__value">UI limpia, performance y mantenibilidad</p>
+        </article>
+        <article class="mini-panel reveal" appReveal [revealDelay]="170" revealOrigin="left">
+          <p class="mini-panel__label">Stack</p>
+          <p class="mini-panel__value">Angular · TypeScript · SASS | Bootstrap · HTML Email · JS · SQL · GIT </p>
+        </article>
+      </div>
+
+      <ul class="chips" aria-label="Tecnologías principales">
+        @for (item of techStack; track item; let i = $index) {
+          <li class="chip-shell reveal" appReveal [revealDelay]="240 + (i * 65)" revealOrigin="scale"><span class="chip">{{ item }}</span></li>
+        }
+      </ul>
+    </div>
+
+    <aside class="hero__card reveal" appReveal [revealDelay]="180" revealOrigin="right" aria-label="Tarjeta de contacto">
+      <div class="card profile-card">
+        <div class="card__shine" aria-hidden="true"></div>
+
+        <div class="card__top">
+          <div class="avatar" aria-hidden="true"><img src="assets/img/dev.png" alt="Avatar de desarrollador"></div>
+          <div>
+            <p class="card__name">Neri</p>
+            <p class="card__meta">Front-End</p>
+          </div>
+        </div>
+
+        <div class="stats" role="list">
+          @for (stat of stats; track stat.label + stat.value; let i = $index) {
+            <div class="stat reveal" appReveal [revealDelay]="250 + (i * 90)" revealOrigin="scale" role="listitem">
+              <p class="stat__num">{{ stat.value }}</p>
+              <p class="stat__label">{{ stat.label }}</p>
+            </div>
+          }
+        </div>
+
+        <div class="links">
+          @for (link of contactLinks; track link.href; let i = $index) {
+            <a class="pill reveal" appReveal [revealDelay]="380 + (i * 70)" revealOrigin="scale" [href]="link.href">{{ link.label }}</a>
+          }
+        </div>
+
+        <div class="card__footer reveal" appReveal [revealDelay]="520">
+          <p class="card__note">
+            Fortalezas: resolución de problemas, gestión de sitios web y actualización constante de frameworks.
+          </p>
+          <span class="status-pill">Disponible</span>
+        </div>
+      </div>
+    </aside>
+  </div>
+</section>

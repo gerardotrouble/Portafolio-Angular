@@ -1,0 +1,159 @@
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  backdrop-filter: blur(18px);
+  background: color-mix(in srgb, var(--bg) 82%, transparent);
+  border-bottom: 1px solid var(--border);
+  box-shadow: 0 10px 32px rgba(0, 0, 0, .08);
+}
+
+.header__progress {
+  display: block;
+  height: 2px;
+  background: linear-gradient(90deg, var(--accent), color-mix(in srgb, white 55%, var(--accent)));
+  box-shadow: 0 0 20px color-mix(in srgb, var(--accent) 50%, transparent);
+  transition: width .18s linear;
+}
+
+.header__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 0;
+}
+
+.brand {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+
+  &__mark {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 0 6px color-mix(in srgb, var(--accent) 18%, transparent);
+    animation: brandPulse 2.8s ease-in-out infinite;
+  }
+
+  &__name {
+    font-weight: 900;
+    letter-spacing: -0.02em;
+  }
+
+  &__role {
+    color: var(--muted);
+    font-weight: 700;
+    font-size: .95rem;
+  }
+}
+
+.nav {
+  position: relative;
+}
+
+.nav__menu {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+
+  a {
+    color: var(--muted);
+    font-weight: 700;
+    padding: 8px 10px;
+    border-radius: 12px;
+    position: relative;
+    transition: background .2s ease, color .2s ease, transform .2s ease;
+
+    &::after {
+      content: '';
+      position: absolute;
+      left: 10px;
+      right: 10px;
+      bottom: 4px;
+      height: 2px;
+      background: linear-gradient(90deg, var(--accent), transparent);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform .25s ease;
+      border-radius: 999px;
+    }
+
+    &:hover {
+      color: var(--text);
+      background: var(--panel);
+      transform: translateY(-1px);
+    }
+
+    &:hover::after {
+      transform: scaleX(1);
+    }
+  }
+}
+
+.nav__toggle {
+  display: none;
+}
+
+.nav__icon,
+.nav__icon::before,
+.nav__icon::after {
+  width: 18px;
+  height: 2px;
+  display: block;
+  border-radius: 999px;
+  background: currentColor;
+  position: relative;
+}
+
+.nav__icon::before,
+.nav__icon::after {
+  content: '';
+  position: absolute;
+  left: 0;
+}
+
+.nav__icon::before { top: -6px; }
+.nav__icon::after { top: 6px; }
+
+@keyframes brandPulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.08); }
+}
+
+@media (max-width: 860px) {
+  .nav__toggle {
+    display: inline-flex;
+    border: 1px solid var(--border);
+    background: var(--panel);
+    color: var(--text);
+    border-radius: 14px;
+    padding: 10px 12px;
+    cursor: pointer;
+  }
+
+  .nav__menu {
+    position: absolute;
+    right: 0;
+    top: calc(100% + 10px);
+    min-width: 250px;
+    padding: 14px;
+    border: 1px solid var(--border);
+    background: color-mix(in srgb, var(--bg) 90%, transparent);
+    border-radius: 20px;
+    box-shadow: var(--shadow);
+    flex-direction: column;
+    align-items: stretch;
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(-8px) scale(.98);
+    transition: opacity .25s ease, transform .25s ease;
+
+    &.is-open {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0) scale(1);
+    }
+  }
+}

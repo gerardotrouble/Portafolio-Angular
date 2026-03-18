@@ -1,0 +1,83 @@
+
+.timeline {
+  display: grid;
+  gap: 18px;
+  position: relative;
+}
+
+.timeline::before {
+  content: '';
+  position: absolute;
+  left: 8px;
+  top: 28px;
+  bottom: 28px;
+  width: 2px;
+  background: linear-gradient(to bottom, color-mix(in srgb, var(--accent) 70%, transparent), transparent 100%);
+  opacity: .75;
+}
+
+.job {
+  display: grid;
+  grid-template-columns: 18px 1fr;
+  gap: 14px;
+}
+
+.job__dot {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 6px color-mix(in srgb, var(--accent) 14%, transparent);
+  margin-top: 22px;
+  position: relative;
+  z-index: 1;
+  animation: pulseDot 2.8s ease-in-out infinite;
+}
+
+.job__content {
+  padding: 18px;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  background: var(--panel);
+  box-shadow: var(--shadow);
+  transition: transform .35s ease, border-color .35s ease;
+
+  &:hover {
+    transform: translateX(6px);
+    border-color: color-mix(in srgb, var(--accent) 48%, var(--border));
+  }
+}
+
+.job__top {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  align-items: baseline;
+}
+
+.job__title, .job__time {
+  margin: 0 0 8px;
+}
+
+.job__time {
+  color: var(--muted);
+  font-weight: 700;
+}
+
+.job__list {
+  margin: 0 0 8px;
+  padding-left: 18px;
+  color: var(--muted);
+}
+
+@keyframes pulseDot {
+  0%, 100% { box-shadow: 0 0 0 6px color-mix(in srgb, var(--accent) 14%, transparent); }
+  50% { box-shadow: 0 0 0 11px color-mix(in srgb, var(--accent) 8%, transparent); }
+}
+
+@media (max-width: 640px) {
+  .job__top {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

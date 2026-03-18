@@ -1,0 +1,41 @@
+<header class="header">
+  <span class="header__progress" aria-hidden="true" [style.width.%]="scrollProgress()"></span>
+
+  <div class="container header__inner">
+    <a class="brand" href="#top" aria-label="Ir al inicio">
+      <span class="brand__mark" aria-hidden="true"></span>
+      <span class="brand__name">Portafolio</span>
+      <!-- <span class="brand__role">Front-End</span> -->
+    </a>
+
+    <nav class="nav" aria-label="Navegación principal">
+      <button
+        class="nav__toggle"
+        type="button"
+        [attr.aria-expanded]="isMenuOpen()"
+        aria-controls="navMenu"
+        (click)="toggleMenu()">
+        <span class="sr-only">Abrir menú</span>
+        <span class="nav__icon" aria-hidden="true"></span>
+      </button>
+
+      <div id="navMenu" class="nav__menu" [ngClass]="{ 'is-open': isMenuOpen() }">
+        @for (item of navItems; track item.fragment) {
+          <a [href]="'#' + item.fragment" (click)="closeMenu()">{{ item.label }}</a>
+        }
+
+        <button
+          class="theme-toggle"
+          type="button"
+          [attr.aria-label]="themeService.theme() === 'light' ? 'Cambiar a modo oscuro' : 'Cambiar a modo claro'"
+          [attr.aria-pressed]="themeService.theme() === 'light'"
+          (click)="themeService.toggleTheme()">
+          <span class="theme-toggle__track" aria-hidden="true">
+            <span class="theme-toggle__thumb"></span>
+          </span>
+          <span class="theme-toggle__icon" aria-hidden="true">{{ themeService.theme() === 'light' ? '☀️' : '🌙' }}</span>
+        </button>
+      </div>
+    </nav>
+  </div>
+</header>

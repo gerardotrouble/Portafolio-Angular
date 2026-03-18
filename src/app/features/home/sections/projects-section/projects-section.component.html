@@ -1,0 +1,68 @@
+<section class="section-shell" id="proyectos">
+  <div class="container">
+    <div class="section__head reveal" appReveal>
+      <h2 class="section__title">Proyectos</h2>
+      <!-- <p class="section__desc">Sección principal con spotlight premium, detalle activo y navegación entre trabajos.</p> -->
+    </div>
+
+    <div class="projects-premium">
+      <article class="project-spotlight reveal" appReveal>
+        <div class="project-spotlight__cover" [ngClass]="{
+          'project-spotlight__cover--alt': activeProject().coverVariant === 'alt',
+          'project-spotlight__cover--alt2': activeProject().coverVariant === 'alt-2'
+        }">
+          <span class="project-spotlight__badge">{{ activeProject().badge }}</span>
+          <p class="project-spotlight__meta">{{ activeProject().accentLabel }}</p>
+          <div class="project-spotlight__orbs" aria-hidden="true">
+            <span></span>
+            <span></span>
+            <span></span>
+          </div>
+        </div>
+
+        <div class="project-spotlight__body">
+          <div class="project-spotlight__head">
+            <div>
+              <h3 class="project-spotlight__title">{{ activeProject().title }}</h3>
+              <p class="project-spotlight__text">{{ activeProject().description }}</p>
+            </div>
+            <span class="project-spotlight__caption">{{ activeProject().meta }}</span>
+          </div>
+
+          <ul class="project-spotlight__list">
+            @for (item of activeProject().highlights; track item) {
+              <li>{{ item }}</li>
+            }
+          </ul>
+
+          <div class="project-spotlight__footer">
+            <div class="project-spotlight__actions">
+              @for (link of activeProject().links; track link.href) {
+                <a class="btn btn--sm btn--primary" [href]="link.href" target="_blank" rel="noreferrer">{{ link.label }}</a>
+              }
+            </div>
+
+            <div class="project-spotlight__nav">
+              <button class="btn btn--ghost btn--sm" type="button" (click)="prevProject()">Anterior</button>
+              <button class="btn btn--ghost btn--sm" type="button" (click)="nextProject()">Siguiente</button>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <div class="project-thumbs reveal" appReveal [revealDelay]="90">
+        @for (project of projects; track project.title; let i = $index) {
+          <button
+            type="button"
+            class="project-thumb"
+            [class.is-active]="activeIndex() === i"
+            (click)="selectProject(i)">
+            <span class="project-thumb__badge">{{ project.badge }}</span>
+            <strong class="project-thumb__title">{{ project.title }}</strong>
+            <span class="project-thumb__meta">{{ project.meta }}</span>
+          </button>
+        }
+      </div>
+    </div>
+  </div>
+</section>

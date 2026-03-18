@@ -1,0 +1,27 @@
+<section class="section-shell" id="experiencia">
+  <div class="container">
+    <div class="section__head reveal" appReveal>
+      <h2 class="section__title">Experiencia</h2>
+    </div>
+
+    <div class="timeline reveal" appReveal [revealDelay]="60">
+      @for (item of experience; track item.company + item.period; let i = $index) {
+        <article class="job reveal" appReveal [revealDelay]="120 + (i * 120)" [revealOrigin]="i % 2 === 0 ? 'left' : 'right'">
+          <div class="job__dot" aria-hidden="true"></div>
+          <div class="job__content">
+            <div class="job__top">
+              <h3 class="job__title">{{ item.company }}</h3>
+              <p class="job__time">{{ item.period }}</p>
+            </div>
+            <ul class="job__list">
+              @for (bullet of item.bullets; track bullet) {
+                <li>{{ bullet }}</li>
+              }
+            </ul>
+            <p class="muted small">{{ item.techNote }}</p>
+          </div>
+        </article>
+      }
+    </div>
+  </div>
+</section>

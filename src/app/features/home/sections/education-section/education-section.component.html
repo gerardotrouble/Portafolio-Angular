@@ -1,0 +1,20 @@
+<section class="section-shell" id="educacion">
+  <div class="container">
+    <div class="section__head reveal" appReveal>
+      <h2 class="section__title">Educación & Certificaciones</h2>
+    </div>
+
+    <div class="panels panels--2 reveal" appReveal>
+      @for (block of blocks; track block.title) {
+        <article class="panel">
+          <h3 class="panel__title">{{ block.title }}</h3>
+          <ul class="list">
+            @for (item of block.items; track item) {
+              <li>{{ item }}</li>
+            }
+          </ul>
+        </article>
+      }
+    </div>
+  </div>
+</section>

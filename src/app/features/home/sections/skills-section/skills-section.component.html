@@ -1,0 +1,21 @@
+<section class="section-shell" id="skills">
+  <div class="container">
+    <div class="section__head reveal" appReveal>
+      <h2 class="section__title">Skills</h2>
+      <p class="section__desc">Lenguajes, herramientas y fortalezas.</p>
+    </div>
+
+    <div class="panels reveal" appReveal>
+      @for (group of skillGroups; track group.title) {
+        <article class="panel">
+          <h3 class="panel__title">{{ group.title }}</h3>
+          <ul class="list">
+            @for (item of group.items; track item) {
+              <li>{{ item }}</li>
+            }
+          </ul>
+        </article>
+      }
+    </div>
+  </div>
+</section>
